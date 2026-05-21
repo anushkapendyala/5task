@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Card Collection</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top left,#1e1b4b,#0f172a 60%);
+      color:white;
+      min-height:100vh;
+      padding:40px 20px;
+    }
+
+    .main-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .main-title h1{
+      font-size:3rem;
+      margin-bottom:10px;
+      background:linear-gradient(to right,#ffffff,#8b5cf6);
+      background-clip:text;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .main-title p{
+      color:#cbd5e1;
+      max-width:700px;
+      margin:auto;
+      line-height:1.7;
+    }
+
+
+    .card-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      border-radius:25px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,0.12);
+      transition:0.4s ease;
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:0 15px 40px rgba(139,92,246,0.35);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:5px;
+      top:0;
+      left:0;
+      background:linear-gradient(to right,#8b5cf6,#06b6d4);
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .profile-card{
+      text-align:center;
+    }
+
+    .profile-card img{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      object-fit:cover;
+      border:4px solid #8b5cf6;
+      margin-bottom:18px;
+    }
+
+    .profile-card h2{
+      margin-bottom:8px;
+    }
+
+    .role{
+      color:#c4b5fd;
+      margin-bottom:18px;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+    }
+
+    .socials a{
+      text-decoration:none;
+      color:white;
+      background:#8b5cf6;
+      padding:10px 14px;
+      border-radius:50%;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:#06b6d4;
+      transform:scale(1.1);
+    }
+
+    .product-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .price{
+      font-size:1.5rem;
+      color:#06b6d4;
+      margin:15px 0;
+      font-weight:bold;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 20px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(to right,#8b5cf6,#06b6d4);
+      color:white;
+      text-decoration:none;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .btn:hover{
+      opacity:0.85;
+      transform:scale(1.05);
+    }
+
+    .blog-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .blog-card h2{
+      margin:15px 0;
+    }
+
+    .blog-card p{
+      color:#cbd5e1;
+      line-height:1.7;
+      margin-bottom:18px;
+    }
+
+    .read-more{
+      text-decoration:none;
+      color:#8b5cf6;
+      font-weight:bold;
+    }
+
+    .read-more:hover{
+      color:#06b6d4;
+    }
+
+    .testimonial-top{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-bottom:20px;
+    }
+
+    .testimonial-top img{
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      object-fit:cover;
+      border:3px solid #06b6d4;
+    }
+
+    .quote{
+      color:#e2e8f0;
+      line-height:1.7;
+      margin-bottom:20px;
+      font-style:italic;
+    }
+
+    .stars{
+      color:#facc15;
+      font-size:1.3rem;
+    }
+
+    .glow{
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:rgba(139,92,246,0.18);
+      border-radius:50%;
+      filter:blur(60px);
+      top:-50px;
+      right:-50px;
+      z-index:-1;
+    }
+
+    @media(max-width:768px){
+
+      .main-title h1{
+        font-size:2.2rem;
+      }
+
+      .card-container{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header class="main-title">
+    <h1>Modern Responsive Card Collection</h1>
+
+    <p>
+      Beautiful reusable card components built using
+      HTML & CSS with responsive layouts,
+      hover animations, accessibility, and modern UI effects.
+    </p>
+  </header>
+
+  <section class="card-container">
+
+    <article class="card profile-card" tabindex="0">
+
+      <div class="glow"></div>
+
+      <div class="card-content">
+
+        <img
+          src="https://images.newyorkstyleguide.com/cdn-cgi/imagedelivery/iQi6oghKZnTnyD5BhCza-A/newyorkstyleguide.com/2025/11/CK_JK_PR_logo_12.jpg/w=1536,h=1920"
+          alt="Profile Image"
+        >
+
+        <h2>JUNGKOOK</h2>
+
+        <p class="role">CKJK Designer</p>
+
+        <div class="socials">
+          <a href="#" aria-label="Instagram">👔</a>
+          <a href="#" aria-label="LinkedIn">👓</a>
+          <a href="#" aria-label="GitHub">👟</a>
+        </div>
+
+      </div>
+
+    </article>
+
+    <article class="card product-card" tabindex="0">
+
+      <div class="glow"></div>
+
+      <img
+        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000"
+        alt="Sneakers Product"
+      >
+
+      <div class="card-content">
+
+        <h2>Future Sneakers</h2>
+
+        <p>
+          Stylish next-gen sneakers with lightweight comfort
+          and premium design.
+        </p>
+
+        <div class="price">₹4,999</div>
+
+        <button class="btn">
+          Add to Cart
+        </button>
+
+      </div>
+
+    </article>
+
+<article class="card product-card" tabindex="0">
+
+  <div class="glow"></div>
+
+  <div class="badge">New</div>
+
+  <img
+    src="https://cdn.mos.cms.futurecdn.net/uVjqG5HKX72dzoqA6Bten7.jpg"
+    alt="Camera Product"
+  >
+
+  <div class="card-content">
+
+    <h2>Ultra HD Camera</h2>
+
+    <p>
+      Capture cinematic moments with crystal-clear
+      8K photography and smart AI stabilization.
+    </p>
+
+    <div class="product-bottom">
+
+      <div class="price">₹24,999</div>
+
+      <button class="btn">
+        Buy Now
+      </button>
+
+    </div>
+
+  </div>
+
+</article>
+
+<article class="card product-card" tabindex="0">
+
+  <div class="glow"></div>
+
+  <div class="badge hot">Hot</div>
+
+  <img
+    src="https://sparx.pk/cdn/shop/files/Neo9_i_Desktop_1.jpg?v=1737354784&width=2200"
+    alt="Smartphone Product"
+  >
+
+  <div class="card-content">
+
+    <h2>Neo Smartphone X</h2>
+
+    <p>
+      Premium AMOLED display, ultra-fast processor,
+      and futuristic design made for creators.
+    </p>
+
+    <div class="product-bottom">
+
+      <div class="price">₹54,999</div>
+
+      <button class="btn">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+</article>
+
+<article class="card product-card" tabindex="0">
+
+  <div class="glow"></div>
+
+  <div class="badge sale">Sale</div>
+
+  <img
+    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"
+    alt="Headphones Product"
+  >
+
+  <div class="card-content">
+
+    <h2>Noise Cancelling Headphones</h2>
+
+    <p>
+      Experience immersive sound with deep bass,
+      wireless comfort, and active noise cancellation.
+    </p>
+
+    <div class="product-bottom">
+
+      <div class="price">₹7,499</div>
+
+      <button class="btn">
+        Shop Now
+      </button>
+
+    </div>
+
+  </div>
+
+</article>
+
+<article class="card product-card" tabindex="0">
+
+  <div class="glow"></div>
+
+  <div class="badge premium">Premium</div>
+
+  <img
+    src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000"
+    alt="Watch Product"
+  >
+
+  <div class="card-content">
+
+    <h2>Luxury Smart Watch</h2>
+
+    <p>
+      Elegant smartwatch with health tracking,
+      AMOLED display, and premium metallic finish.
+    </p>
+
+    <div class="product-bottom">
+
+      <div class="price">₹11,999</div>
+
+      <button class="btn">
+        Explore
+      </button>
+
+    </div>
+
+  </div>
+
+</article>
+
+<article class="card product-card" tabindex="0">
+
+  <div class="glow"></div>
+
+  <div class="badge">Trending</div>
+
+  <img
+    src="https://i.blogs.es/a9129c/4/1366_2000.jpeg"
+    alt="Laptop Product"
+  >
+
+  <div class="card-content">
+
+    <h2>UltraBook Pro</h2>
+
+    <p>
+      High-performance laptop designed for gaming,
+      coding, editing, and productivity.
+    </p>
+
+    <div class="product-bottom">
+
+      <div class="price">₹89,999</div>
+
+      <button class="btn">
+        Buy Now
+      </button>
+
+    </div>
+
+  </div>
+
+</article>
+
+
+    <article class="card blog-card" tabindex="0">
+
+      <div class="glow"></div>
+
+      <img
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1000"
+        alt="Coding Blog"
+      >
+
+      <div class="card-content">
+
+        <h2>Top Frontend Trends in 2026</h2>
+
+        <p>
+          Explore the latest UI/UX trends,
+          AI-powered interfaces, futuristic animations,
+          and responsive web innovations.
+        </p>
+
+        <a href="#" class="read-more">
+          Read More →
+        </a>
+
+      </div>
+
+    </article>
+
+    <article class="card testimonial-card" tabindex="0">
+
+      <div class="glow"></div>
+
+      <div class="card-content">
+
+        <div class="testimonial-top">
+
+          <img
+            src="https://lh3.googleusercontent.com/pWfbvARnlJ78Hj-nco63t5hdU_aVK41xG-AYLQAEZtn_wl2J4NpL1KNzhut4SdQQHJTgV6C62CpByUlWN7Osubf_KpOYoj31=w960-rj-nu-e365"
+            alt="User Image"
+          >
+
+          <div>
+            <h3>KIM JENNIE</h3>
+            <p>CEO of Odd Atelier</p>
+          </div>
+
+        </div>
+
+        <p class="quote">
+          “This component collection completely upgraded
+          my website design. Clean, modern, and very responsive!”
+        </p>
+
+        <div class="stars">
+          ★★★★★
+        </div>
+
+      </div>
+
+    </article>
+
+  </section>
+
+</body>
+</html>
